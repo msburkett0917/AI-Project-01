@@ -1,0 +1,130 @@
+{
+  "rosterVersion": "1.0",
+  "project": {
+    "client": "Opella (Sanofi)",
+    "vendor": "Proviniti, LLC",
+    "codenames": ["Horseshoe", "Mustang"],
+    "platform": "ACNU Commerce Delivery Platform"
+  },
+  "lastUpdated": "2026-08-05",
+  "maintainer": "Michael.Burkett@proviniti.com",
+  "source": {
+    "primary": "Microsoft Teams group chat \"Opella Internal Team\" (19:98f943a9c25349dfb90256ddcf609f6f@thread.v2)",
+    "secondary": "Recurring meeting \"Opella internal sync up\"",
+    "note": "Membership was read from Teams on 2026-08-05. Re-verify against the Teams chat before trusting this file for access decisions."
+  },
+
+  "internal": [
+    {
+      "name": "Michael Burkett",
+      "email": "Michael.Burkett@proviniti.com",
+      "org": "Proviniti",
+      "status": "active",
+      "role": "Test / QA lead",
+      "roleConfidence": "inferred",
+      "roleEvidence": "Owns test strategy and status-report cadence in Opella Internal Team chat.",
+      "expectedDocActivity": ["test strategy", "test plans", "RACI", "status reports"]
+    },
+    {
+      "name": "Lucy Pellegrino",
+      "email": "Lucy.Pellegrino@proviniti.com",
+      "org": "Proviniti",
+      "status": "active",
+      "role": "Primary documentation author",
+      "roleConfidence": "high",
+      "roleEvidence": "Authored/uploaded the PRD, glossary, SMS decks, scoping briefs and meeting notes across the Opella Internal Team chat.",
+      "expectedDocActivity": ["PRD", "glossary", "decks", "meeting notes", "requirements"],
+      "activeWorkstreams": [
+        {
+          "description": "PRD re-edit in progress",
+          "document": "Opella PRD_072326_Update_V2.0.docx",
+          "location": "https://proviniti.sharepoint.com/sites/OpellaPRDandExecutivePresentations/Shared Documents/General/SOW 3 ACNU Discovery/SOW 3 Final PRD/",
+          "startedObserved": "2026-07-31",
+          "expectHighChurn": true
+        }
+      ]
+    },
+    {
+      "name": "Glen Marchesani",
+      "email": "glen.marchesani@proviniti.com",
+      "org": "Proviniti",
+      "status": "active",
+      "role": "Technical / architecture",
+      "roleConfidence": "inferred",
+      "roleEvidence": "Drives architecture and technical positioning discussion in the internal chat.",
+      "expectedDocActivity": ["architecture", "specs", "notification management"]
+    },
+    {
+      "name": "Tyler DeMunbrun",
+      "email": "tyler.demunbrun@proviniti.com",
+      "org": "Proviniti",
+      "status": "active",
+      "role": "Delivery / program management",
+      "roleConfidence": "inferred",
+      "roleEvidence": "Publishes weekly Mustang status updates and manages spec versioning/filing.",
+      "expectedDocActivity": ["status updates", "software spec", "retailer spec"]
+    },
+    {
+      "name": "Jorge Santiago",
+      "email": "jorge.santiago@proviniti.com",
+      "org": "Proviniti",
+      "status": "active",
+      "role": null,
+      "roleConfidence": "unknown",
+      "roleEvidence": "Member of Opella Internal Team chat and the internal sync; no document authorship observed.",
+      "expectedDocActivity": []
+    },
+    {
+      "name": "Steven M. McCaffrey",
+      "email": "stevem@proviniti.com",
+      "org": "Proviniti",
+      "status": "active",
+      "role": "Executive / approver",
+      "roleConfidence": "inferred",
+      "roleEvidence": "Named as required reviewer before client-facing SMS material goes out.",
+      "expectedDocActivity": ["review", "approval"]
+    }
+  ],
+
+  "external": [
+    {
+      "name": "Paul Houseworth",
+      "email": "paul.houseworth@sanofi.com",
+      "org": "Sanofi / Opella",
+      "status": "active",
+      "role": "Project Sponsor",
+      "roleConfidence": "high",
+      "roleEvidence": "Listed as \"Opella Project Sponsor\" on the PRD title page.",
+      "treatAs": "client"
+    },
+    {
+      "name": "Gina Charalambides",
+      "email": "gina@ginacharalambides.com",
+      "org": "External consultant",
+      "status": "active",
+      "role": null,
+      "roleConfidence": "unknown",
+      "roleEvidence": "Participant in \"Review Consumer Journeys\".",
+      "treatAs": "external-collaborator"
+    }
+  ],
+
+  "former": [
+    {
+      "name": "Alain Gonzalez",
+      "email": "Alain.Gonzalez@proviniti.com",
+      "org": "Proviniti",
+      "status": "departed",
+      "note": "No longer with the company as of 2026-08-05. Still appears in historical Teams meeting membership. Any new document activity under this identity should be flagged, not treated as expected team activity."
+    }
+  ],
+
+  "watchGuidance": {
+    "internalDomains": ["proviniti.com"],
+    "clientDomains": ["sanofi.com"],
+    "onKnownInternalEditor": "Attribute the change to the named teammate and treat it as expected activity. Do not report as an unrecognized or unexpected editor.",
+    "onActiveWorkstreamMatch": "If the edited document matches an entry in activeWorkstreams with expectHighChurn=true, summarize cumulative progress rather than alerting per-change.",
+    "onFormerMember": "Flag prominently. Activity from a departed identity is an exception, not routine churn.",
+    "onUnknownEditor": "Report as unrecognized and include the raw identity string so the roster can be updated."
+  }
+}

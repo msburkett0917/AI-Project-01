@@ -1,0 +1,753 @@
+<title>The ACNU Triangle</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --bg: #F3F5F8;
+    --surface: #FFFFFF;
+    --surface-2: #E9EDF2;
+    --ink: #172029;
+    --muted: #5A6675;
+    --line: #D3DAE3;
+    --line-strong: #9AA5B3;
+    --self: #0E7C7B;   --self-soft: #D9F0EE;
+    --acnu: #2F4B8F;   --acnu-soft: #DDE4F6;
+    --ret: #B8651F;    --ret-soft: #F7E6D6;
+    --cons: #7A3E8C;   --cons-soft: #EEDFF3;
+    --hot: #C93C3C;    --hot-soft: #F9DEDE;
+    --ok: #2E7D4F;     --ok-soft: #DDEFE3;
+    --focus: #2F4B8F;
+    --shadow: 0 1px 2px rgba(23,32,41,.06), 0 8px 24px rgba(23,32,41,.06);
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0F141A;
+      --surface: #161D26;
+      --surface-2: #1E2731;
+      --ink: #E7ECF2;
+      --muted: #9AA6B5;
+      --line: #2A3440;
+      --line-strong: #4A5765;
+      --self: #4FD1C5;   --self-soft: #113A3A;
+      --acnu: #94ACFF;   --acnu-soft: #1E2A4D;
+      --ret: #F0A868;    --ret-soft: #3E2A16;
+      --cons: #D19BE0;   --cons-soft: #3A2242;
+      --hot: #FF7A7A;    --hot-soft: #4A1F1F;
+      --ok: #6CCB8C;     --ok-soft: #173525;
+      --focus: #94ACFF;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0F141A;
+    --surface: #161D26;
+    --surface-2: #1E2731;
+    --ink: #E7ECF2;
+    --muted: #9AA6B5;
+    --line: #2A3440;
+    --line-strong: #4A5765;
+    --self: #4FD1C5;   --self-soft: #113A3A;
+    --acnu: #94ACFF;   --acnu-soft: #1E2A4D;
+    --ret: #F0A868;    --ret-soft: #3E2A16;
+    --cons: #D19BE0;   --cons-soft: #3A2242;
+    --hot: #FF7A7A;    --hot-soft: #4A1F1F;
+    --ok: #6CCB8C;     --ok-soft: #173525;
+    --focus: #94ACFF;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Public Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 56px; padding-inline: 20px; }
+  h1, h2, h3 { font-family: "Manrope", "Public Sans", Helvetica, Arial, sans-serif; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(30px, 4.2vw, 46px); font-weight: 800; line-height: 1.05; }
+  h2 { font-size: 22px; font-weight: 700; }
+  h3 { font-size: 16px; font-weight: 700; }
+  p { margin: 0; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+  .muted { color: var(--muted); }
+  a { color: var(--acnu); }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  /* Header */
+  header.top { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px; align-items: end; margin-bottom: 22px; }
+  .thesis { font-size: 17px; max-width: 62ch; margin-top: 12px; }
+  .corner-key { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 14px; }
+  .key { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; }
+  .key i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .key.self i { background: var(--self); } .key.acnu i { background: var(--acnu); } .key.ret i { background: var(--ret); } .key.cons i { background: var(--cons); } .key.hot i { background: var(--hot); }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; font-size: 13.5px; border-left: 2px solid var(--line-strong); padding-left: 16px; }
+  .facts dt { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+  .facts dd { margin: 2px 0 0; font-weight: 500; }
+
+  /* Controls */
+  .controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+  .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .ctl .lbl { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+  .seg { display: inline-flex; background: var(--surface-2); border-radius: 999px; padding: 3px; gap: 2px; }
+  .seg button { appearance: none; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 13.5px; font-weight: 600; padding: 6px 13px; border-radius: 999px; cursor: pointer; transition: background .15s, color .15s; }
+  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  .seg button:hover { color: var(--ink); }
+  .btn { appearance: none; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 600; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+  .btn:hover { border-color: var(--ink); }
+
+  /* Stage */
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 20px; align-items: start; }
+  .figure-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+  .scroller { overflow-x: auto; }
+  figure { margin: 0; padding: 14px 14px 6px; min-width: 760px; }
+  figure svg { display: block; width: 100%; height: auto; max-width: 100%; color: var(--ink); font-family: "Public Sans", Helvetica, Arial, sans-serif; }
+  figcaption { padding: 10px 16px 14px; font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--line); }
+  figcaption strong { color: var(--ink); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 10px 16px 0; font-size: 12.5px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend svg { width: 28px; height: 10px; overflow: visible; }
+
+  /* SVG element styles */
+  .node { cursor: pointer; transition: opacity .25s; }
+  .node text { pointer-events: none; }
+  .node .ring { fill: var(--surface); stroke-width: 3; }
+  .node.self .ring { stroke: var(--self); } .node.acnu .ring { stroke: var(--acnu); } .node.ret .ring { stroke: var(--ret); } .node.cons .ring { stroke: var(--cons); }
+  .node.self .fillc { fill: var(--self); } .node.acnu .fillc { fill: var(--acnu); } .node.ret .fillc { fill: var(--ret); } .node.cons .fillc { fill: var(--cons); }
+  .node .t1 { font-family: "Manrope", "Public Sans", Helvetica, Arial, sans-serif; font-weight: 800; font-size: 17px; fill: var(--ink); }
+  .node .t2 { font-size: 11.5px; fill: var(--muted); }
+  .node.sat .box { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; }
+  .node.sat .t1 { font-size: 14px; }
+  .node.sat .t2 { font-size: 11px; }
+  .node:hover .ring, .node:focus-visible .ring, .node.active .ring { stroke-width: 5; }
+  .node.sat:hover .box, .node.sat:focus-visible .box, .node.sat.active .box { stroke: var(--ink); stroke-width: 2.5; }
+  .node.active .box { fill: var(--surface-2); }
+  .edge { cursor: pointer; }
+  .edge .line { stroke: var(--line-strong); stroke-width: 2.5; fill: none; }
+  .edge .hit { stroke: transparent; stroke-width: 26; fill: none; }
+  .edge .flow { stroke: var(--acnu); stroke-width: 2.5; fill: none; stroke-dasharray: 6 14; opacity: .85; }
+  .edge.active .line, .edge:hover .line { stroke: var(--ink); stroke-width: 3.5; }
+  .edge text { font-size: 11.5px; fill: var(--muted); }
+  .edge text.dir { font-weight: 600; fill: var(--ink); }
+  .spoke { stroke: var(--cons); stroke-width: 1.5; stroke-dasharray: 2 5; fill: none; opacity: .9; }
+  .spoke-label { font-size: 11px; fill: var(--cons); font-weight: 600; }
+  .web-line { stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 5 5; fill: none; }
+  .web-label { font-size: 10.5px; fill: var(--muted); }
+  .hot { cursor: pointer; }
+  .hot circle.dot { fill: var(--hot); stroke: var(--surface); stroke-width: 2.5; }
+  .hot circle.pulse { fill: none; stroke: var(--hot); stroke-width: 2; opacity: 0; }
+  .hot text { fill: #fff; font-weight: 700; font-size: 13px; pointer-events: none; }
+  .hot.active circle.dot, .hot:hover circle.dot { stroke: var(--ink); }
+  marker path { fill: var(--line-strong); }
+  .arrow-ink path { fill: var(--ink); }
+
+  /* Layers by step */
+  #layer-flows, #layer-web, #layer-hot { transition: opacity .35s; }
+  [data-step="1"] #layer-flows, [data-step="1"] #layer-web, [data-step="1"] #layer-hot { opacity: 0; pointer-events: none; }
+  [data-step="2"] #layer-web, [data-step="2"] #layer-hot { opacity: 0; pointer-events: none; }
+  [data-step="3"] #layer-hot { opacity: 0; pointer-events: none; }
+
+  /* Lens dimming */
+  [data-lens="leadership"] .node:not(.L-leadership), [data-lens="sponsor"] .node:not(.L-sponsor), [data-lens="retailer"] .node:not(.L-retailer) { opacity: .28; }
+  [data-lens="leadership"] .hot:not(.L-leadership), [data-lens="sponsor"] .hot:not(.L-sponsor), [data-lens="retailer"] .hot:not(.L-retailer) { opacity: .28; }
+  [data-lens="retailer"] .edge:not(.L-retailer) .line { opacity: .35; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .edge .flow { animation: flow 1.6s linear infinite; }
+    .hot circle.pulse { animation: pulse 2.4s ease-out infinite; }
+  }
+  @keyframes flow { to { stroke-dashoffset: -40; } }
+  @keyframes pulse { 0% { r: 13; opacity: .7; } 100% { r: 26; opacity: 0; } }
+
+  /* Panel */
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 18px 16px; position: sticky; top: env(safe-area-inset-top, 0px); }
+  .panel .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
+  .tag.self { background: var(--self-soft); color: var(--self); } .tag.acnu { background: var(--acnu-soft); color: var(--acnu); } .tag.ret { background: var(--ret-soft); color: var(--ret); } .tag.cons { background: var(--cons-soft); color: var(--cons); } .tag.hot { background: var(--hot-soft); color: var(--hot); } .tag.neutral { background: var(--surface-2); color: var(--muted); } .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .panel h3 { font-size: 19px; margin-bottom: 6px; }
+  .panel .body { font-size: 14px; display: grid; gap: 9px; }
+  .panel .body ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; }
+  .panel .status { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 13px; }
+  .panel .status b { font-weight: 600; }
+  .panel .hint { margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+  .lens-note { margin: 14px 0 0; padding: 12px 14px; background: var(--surface-2); border-radius: 10px; font-size: 13.5px; }
+  .lens-note b { font-weight: 700; }
+
+  /* Sections */
+  section { margin-top: 40px; }
+  .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; margin-bottom: 14px; }
+  .sec-head p { max-width: 70ch; color: var(--muted); font-size: 14px; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px 14px; display: grid; grid-template-columns: 34px 1fr; gap: 10px 12px; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+  .card:hover, .card.active { border-color: var(--hot); box-shadow: var(--shadow); }
+  .card .num { width: 30px; height: 30px; border-radius: 50%; background: var(--hot); color: #fff; font-weight: 700; display: grid; place-items: center; font-family: "Manrope", sans-serif; font-size: 14px; }
+  .card h3 { font-size: 16px; line-height: 1.25; }
+  .card .where { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin-top: 2px; }
+  .card p.mech { grid-column: 2; font-size: 14px; }
+  .card .foot { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .chip { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; background: var(--surface-2); color: var(--muted); }
+  .chip.open { background: var(--hot-soft); color: var(--hot); }
+  .chip.closed { background: var(--ok-soft); color: var(--ok); }
+  .chip.you { background: var(--acnu-soft); color: var(--acnu); }
+  .where.self { color: var(--self); } .where.acnu { color: var(--acnu); } .where.ret { color: var(--ret); } .where.cons { color: var(--cons); } .where.neutral { color: var(--muted); }
+
+  /* Timeline */
+  .timeline { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 2px; background: var(--line-strong); }
+  .ms { position: relative; padding: 24px 12px 0 0; font-size: 13px; }
+  .ms::before { content: ""; position: absolute; top: 3px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 3px solid var(--line-strong); }
+  .ms.done::before { background: var(--ok); border-color: var(--ok); }
+  .ms.now::before { background: var(--acnu); border-color: var(--acnu); box-shadow: 0 0 0 5px var(--acnu-soft); }
+  .ms.next::before { border-color: var(--acnu); }
+  .ms .when { font-family: "Manrope", sans-serif; font-weight: 800; font-size: 14px; }
+  .ms .what { margin-top: 4px; }
+  .ms .st { margin-top: 6px; }
+
+  /* Ownership */
+  .own { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .own .col { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; border-top: 4px solid var(--line-strong); }
+  .own .col.self { border-top-color: var(--self); } .own .col.acnu { border-top-color: var(--acnu); } .own .col.ret { border-top-color: var(--ret); }
+  .own h3 { font-size: 17px; margin-bottom: 10px; }
+  .own dl { margin: 0; display: grid; gap: 8px; font-size: 13.5px; }
+  .own dt { font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; color: var(--muted); }
+  .own dd { margin: 1px 0 0; }
+
+  footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); display: grid; gap: 6px; }
+
+  @media (max-width: 980px) {
+    header.top { grid-template-columns: 1fr; }
+    .stage { grid-template-columns: 1fr; }
+    .panel { position: static; }
+    .timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 0; }
+    .timeline::before { display: none; }
+    .ms { padding-top: 26px; }
+    .ms::before { top: 4px; }
+    .own { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .cards { grid-template-columns: 1fr; }
+    .timeline { grid-template-columns: 1fr 1fr; }
+    .facts { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="wrap" id="root" data-step="4" data-lens="all">
+  <header class="top">
+    <div>
+      <p class="eyebrow">Project Horseshoe-Mustang &middot; Opella ACNU Platform &middot; September 2026</p>
+      <h1>The ACNU Triangle</h1>
+      <p class="thesis">Three corners, one purchase code. A consumer proves eligibility once through <strong>SelfCheck</strong>, the <strong>ACNU platform</strong> turns that outcome into a single-use purchase code, and the <strong>retailer</strong> validates the code at checkout without ever touching health data.</p>
+      <div class="corner-key" aria-hidden="true">
+        <span class="key self"><i></i>SelfCheck, the medical device</span>
+        <span class="key acnu"><i></i>ACNU platform</span>
+        <span class="key ret"><i></i>Retailer</span>
+        <span class="key cons"><i></i>Consumer</span>
+        <span class="key hot"><i></i>Where the complexity lives</span>
+      </div>
+    </div>
+    <dl class="facts">
+      <div><dt>Regulatory pathway</dt><dd>FDA Additional Conditions for Nonprescription Use, rule final Dec 2024</dd></div>
+      <div><dt>First product</dt><dd>Cialis for Men, the first commercial ACNU implementation</dd></div>
+      <div><dt>Retail footprint</dt><dd>14 retailers, in store and online, certified in 3 waves</dd></div>
+      <div><dt>Sponsor</dt><dd>Paul Houseworth, Opella &middot; delivered with Capgemini, Klick Health and Proviniti</dd></div>
+    </dl>
+  </header>
+
+  <div class="controls">
+    <div class="ctl" role="group" aria-label="Build the diagram up in steps">
+      <span class="lbl">Build it up</span>
+      <div class="seg" id="steps">
+        <button type="button" data-step="1" aria-pressed="false">1 Triangle</button>
+        <button type="button" data-step="2" aria-pressed="false">2 Flows</button>
+        <button type="button" data-step="3" aria-pressed="false">3 Web</button>
+        <button type="button" data-step="4" aria-pressed="true">4 Complexity</button>
+      </div>
+      <button type="button" class="btn" id="play">Play</button>
+    </div>
+    <div class="ctl" role="group" aria-label="Choose an audience lens">
+      <span class="lbl">Lens</span>
+      <div class="seg" id="lens">
+        <button type="button" data-lens="all" aria-pressed="true">Everyone</button>
+        <button type="button" data-lens="leadership" aria-pressed="false">Leadership</button>
+        <button type="button" data-lens="sponsor" aria-pressed="false">Sponsor</button>
+        <button type="button" data-lens="retailer" aria-pressed="false">Retailers</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="figure-wrap">
+      <div class="legend" aria-hidden="true">
+        <span><svg viewBox="0 0 28 10"><line x1="0" y1="5" x2="28" y2="5" stroke="currentColor" stroke-width="2.5"/></svg>data that moves</span>
+        <span><svg viewBox="0 0 28 10"><line x1="0" y1="5" x2="28" y2="5" stroke="#7A3E8C" stroke-width="1.5" stroke-dasharray="2 5"/></svg>what the consumer does</span>
+        <span><svg viewBox="0 0 28 10"><line x1="0" y1="5" x2="28" y2="5" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5"/></svg>builds, regulates, certifies</span>
+        <span><svg viewBox="0 0 28 10"><circle cx="14" cy="5" r="5" fill="#C93C3C"/></svg>numbered complexity, see below</span>
+      </div>
+      <div class="scroller">
+      <figure>
+        <svg viewBox="0 0 1100 990" role="img" aria-label="Triangle with SelfCheck at the top, the ACNU platform bottom left and the retailer bottom right, the consumer in the middle; labeled flows on each edge; an outer web of Opella, the FDA, Klick Health, Capgemini, the platform stack, the consumer portal, POS, eCommerce, the 14-retailer waves and Proviniti; eight numbered complexity hotspots." id="svg">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+          </defs>
+
+          <!-- LAYER 2: flows on the triangle edges -->
+          <g id="layer-flows">
+            <!-- SelfCheck <-> ACNU (left edge) -->
+            <g class="edge L-retailer" data-id="e-left" tabindex="0" role="button" aria-label="Edge between SelfCheck and the ACNU platform">
+              <path class="hit" d="M513.8,234.9 L251.2,670.1"/>
+              <path class="line" d="M513.8,234.9 L251.2,670.1" marker-start="url(#arr)" marker-end="url(#arr)"/>
+              <path class="flow" d="M513.8,234.9 L251.2,670.1"/>
+              <g transform="translate(382.5,452.5) rotate(-58.9)">
+                <text class="dir" x="0" y="-30" text-anchor="middle">Outcome comes down: Approved or Do Not Use</text>
+                <text x="0" y="-15" text-anchor="middle">signed JWT over mTLS &middot; no survey answers leave the device</text>
+              </g>
+            </g>
+            <!-- SelfCheck <-> Retailer (right edge, the consumer's browser path) -->
+            <g class="edge L-retailer" data-id="e-right" tabindex="0" role="button" aria-label="Edge between the retailer product page and SelfCheck">
+              <path class="hit" d="M586.2,234.9 L848.8,670.1"/>
+              <path class="line" d="M586.2,234.9 L848.8,670.1" marker-start="url(#arr)" marker-end="url(#arr)"/>
+              <path class="flow" d="M848.8,670.1 L586.2,234.9"/>
+              <g transform="translate(717.5,452.5) rotate(58.9)">
+                <text class="dir" x="0" y="-30" text-anchor="middle">Online hand-off: product page &rarr; SelfCheck &rarr; back to cart</text>
+                <text x="0" y="-15" text-anchor="middle">signed Launch JWT out, signed Return JWT back &middot; front channel</text>
+              </g>
+            </g>
+            <!-- ACNU <-> Retailer (base edge) -->
+            <g class="edge L-retailer" data-id="e-base" tabindex="0" role="button" aria-label="Edge between the ACNU platform and the retailer">
+              <path class="hit" d="M285,730 L815,730"/>
+              <path class="line" d="M285,730 L815,730" marker-start="url(#arr)" marker-end="url(#arr)"/>
+              <path class="flow" d="M285,730 L815,730"/>
+              <text class="dir" x="550" y="754" text-anchor="middle">Purchase code out &middot; validate, sale complete, void back</text>
+              <text x="550" y="770" text-anchor="middle" class="mono">POST token &middot; POST /purchase-codes/{code} &middot; PATCH sale complete &middot; OAuth2 back channel</text>
+            </g>
+          </g>
+
+          <!-- LAYER 3: the web around the triangle -->
+          <g id="layer-web">
+            <!-- lines -->
+            <path class="web-line" d="M550,72 L550,105"/>
+            <path class="web-line" d="M335,108 L435,58"/>
+            <text class="web-label" transform="translate(378,72) rotate(-26.6)" text-anchor="middle">NDA &middot; ACNU conditions &middot; SaMD file</text>
+            <path class="web-line" d="M335,120 L482.2,157.6"/>
+            <text class="web-label" transform="translate(404,150) rotate(14.3)" text-anchor="middle">regulates the device</text>
+            <path class="web-line" d="M765,120 L617.8,157.6"/>
+            <text class="web-label" transform="translate(696,150) rotate(-14.3)" text-anchor="middle">builds and validates</text>
+            <path class="web-line" d="M95,487 L184,667.2"/>
+            <text class="web-label" transform="translate(126,584) rotate(63.7)" text-anchor="middle">builds</text>
+            <path class="web-line" d="M183,655 L152,700"/>
+            <path class="web-line" d="M95,823 L165.5,779.5"/>
+            <text class="web-label" transform="translate(118,812) rotate(-31.7)" text-anchor="middle">runs on</text>
+            <path class="web-line" d="M1005,487 L916,667.2"/>
+            <text class="web-label" transform="translate(974,584) rotate(-63.7)" text-anchor="middle">in store</text>
+            <path class="web-line" d="M917,655 L948,700"/>
+            <path class="web-line" d="M1005,823 L934.5,779.5"/>
+            <text class="web-label" transform="translate(982,812) rotate(31.7)" text-anchor="middle">online</text>
+            <path class="web-line" d="M430,913 L268.3,775.4"/>
+            <text class="web-label" transform="translate(338,852) rotate(40.4)" text-anchor="middle">certifies &middot; hub and spoke UAT</text>
+            <path class="web-line" d="M670,913 L831.7,775.4"/>
+            <text class="web-label" transform="translate(762,852) rotate(-40.4)" text-anchor="middle">tests &middot; evidence governance</text>
+
+            <!-- satellites -->
+            <g class="node sat L-leadership L-sponsor" data-id="opella" tabindex="0" role="button" aria-label="Opella">
+              <rect class="box" x="435" y="18" width="230" height="54" rx="12"/>
+              <text class="t1" x="550" y="41" text-anchor="middle">Opella</text>
+              <text class="t2" x="550" y="58" text-anchor="middle">sponsor &middot; product owner &middot; FDA submission</text>
+            </g>
+            <g class="node sat L-leadership L-sponsor" data-id="fda" tabindex="0" role="button" aria-label="FDA">
+              <rect class="box" x="135" y="93" width="200" height="54" rx="12"/>
+              <text class="t1" x="235" y="116" text-anchor="middle">FDA</text>
+              <text class="t2" x="235" y="133" text-anchor="middle">ACNU rule &middot; device oversight</text>
+            </g>
+            <g class="node sat L-sponsor" data-id="klick" tabindex="0" role="button" aria-label="Klick Health">
+              <rect class="box" x="765" y="93" width="200" height="54" rx="12"/>
+              <text class="t1" x="865" y="116" text-anchor="middle">Klick Health</text>
+              <text class="t2" x="865" y="133" text-anchor="middle">builds SelfCheck &middot; ISO 13485</text>
+            </g>
+            <g class="node sat L-sponsor" data-id="capgemini" tabindex="0" role="button" aria-label="Capgemini">
+              <rect class="box" x="7" y="433" width="176" height="54" rx="12"/>
+              <text class="t1" x="95" y="456" text-anchor="middle">Capgemini</text>
+              <text class="t2" x="95" y="473" text-anchor="middle">builds the ACNU platform</text>
+            </g>
+            <g class="node sat L-retailer" data-id="portal" tabindex="0" role="button" aria-label="Consumer portal">
+              <rect class="box" x="7" y="628" width="176" height="54" rx="12"/>
+              <text class="t1" x="95" y="651" text-anchor="middle">Consumer portal</text>
+              <text class="t2" x="95" y="668" text-anchor="middle">mobile first &middot; OTP &middot; wallet</text>
+            </g>
+            <g class="node sat" data-id="stack" tabindex="0" role="button" aria-label="Platform stack">
+              <rect class="box" x="7" y="823" width="176" height="54" rx="12"/>
+              <text class="t1" x="95" y="846" text-anchor="middle">Azure &middot; Kong &middot; CIAM</text>
+              <text class="t2" x="95" y="863" text-anchor="middle">hosting &middot; gateway &middot; identity</text>
+            </g>
+            <g class="node sat L-retailer L-leadership" data-id="pos" tabindex="0" role="button" aria-label="Point of sale">
+              <rect class="box" x="917" y="433" width="176" height="54" rx="12"/>
+              <text class="t1" x="1005" y="456" text-anchor="middle">POS in store</text>
+              <text class="t2" x="1005" y="473" text-anchor="middle">scan PDF417 or type 8 characters</text>
+            </g>
+            <g class="node sat L-retailer L-leadership L-sponsor" data-id="waves" tabindex="0" role="button" aria-label="Fourteen retailers in three waves">
+              <rect class="box" x="917" y="628" width="176" height="54" rx="12"/>
+              <text class="t1" x="1005" y="651" text-anchor="middle">14 retailers</text>
+              <text class="t2" x="1005" y="668" text-anchor="middle">3 waves &middot; one shot each</text>
+            </g>
+            <g class="node sat L-retailer L-leadership" data-id="ecom" tabindex="0" role="button" aria-label="eCommerce">
+              <rect class="box" x="917" y="823" width="176" height="54" rx="12"/>
+              <text class="t1" x="1005" y="846" text-anchor="middle">eCommerce</text>
+              <text class="t2" x="1005" y="863" text-anchor="middle">product page hand-off &middot; cart</text>
+            </g>
+            <g class="node sat L-leadership L-sponsor L-retailer" data-id="proviniti" tabindex="0" role="button" aria-label="Proviniti">
+              <rect class="box" x="400" y="913" width="300" height="54" rx="12"/>
+              <text class="t1" x="550" y="936" text-anchor="middle">Proviniti</text>
+              <text class="t2" x="550" y="953" text-anchor="middle">test strategy &middot; certification hub &middot; retailer onboarding</text>
+            </g>
+          </g>
+
+          <!-- LAYER 1: the triangle -->
+          <g id="layer-core">
+            <!-- consumer spokes -->
+            <path class="spoke" d="M550,487 L550,245"/>
+            <text class="spoke-label" x="560" y="372">takes the survey</text>
+            <path class="spoke" d="M499.2,573 L276.3,696.2"/>
+            <text class="spoke-label" transform="translate(392,622) rotate(-29)" text-anchor="middle">holds the code</text>
+            <path class="spoke" d="M600.8,573 L823.7,696.2"/>
+            <text class="spoke-label" transform="translate(708,622) rotate(29)" text-anchor="middle">shows the code</text>
+
+            <g class="node self L-leadership L-sponsor L-retailer" data-id="selfcheck" tabindex="0" role="button" aria-label="SelfCheck, the medical device">
+              <circle class="ring" cx="550" cy="175" r="70"/>
+              <circle class="fillc" cx="550" cy="175" r="8" transform="translate(0,-36)"/>
+              <text class="t1" x="550" y="176" text-anchor="middle">SelfCheck</text>
+              <text class="t2" x="550" y="194" text-anchor="middle">the medical device</text>
+              <text class="t2" x="550" y="209" text-anchor="middle">eligibility survey</text>
+            </g>
+            <g class="node acnu L-leadership L-sponsor L-retailer" data-id="acnu" tabindex="0" role="button" aria-label="ACNU platform">
+              <circle class="ring" cx="215" cy="730" r="70"/>
+              <circle class="fillc" cx="215" cy="694" r="8"/>
+              <text class="t1" x="215" y="731" text-anchor="middle">ACNU platform</text>
+              <text class="t2" x="215" y="749" text-anchor="middle">issues and validates</text>
+              <text class="t2" x="215" y="764" text-anchor="middle">purchase codes</text>
+            </g>
+            <g class="node ret L-leadership L-sponsor L-retailer" data-id="retailer" tabindex="0" role="button" aria-label="Retailer">
+              <circle class="ring" cx="885" cy="730" r="70"/>
+              <circle class="fillc" cx="885" cy="694" r="8"/>
+              <text class="t1" x="885" y="731" text-anchor="middle">Retailer</text>
+              <text class="t2" x="885" y="749" text-anchor="middle">validates the code,</text>
+              <text class="t2" x="885" y="764" text-anchor="middle">completes the sale</text>
+            </g>
+            <g class="node cons L-leadership L-sponsor L-retailer" data-id="consumer" tabindex="0" role="button" aria-label="Consumer">
+              <circle class="ring" cx="550" cy="545" r="58"/>
+              <circle class="fillc" cx="550" cy="518" r="7"/>
+              <text class="t1" x="550" y="548" text-anchor="middle">Consumer</text>
+              <text class="t2" x="550" y="565" text-anchor="middle">one purchase code</text>
+            </g>
+          </g>
+
+          <!-- LAYER 4: complexity hotspots -->
+          <g id="layer-hot">
+            <g class="hot L-leadership L-sponsor" data-id="h1" tabindex="0" role="button" aria-label="Complexity 1, the device boundary"><circle class="pulse" cx="492" cy="128" r="13"/><circle class="dot" cx="492" cy="128" r="13"/><text x="492" y="132.5" text-anchor="middle">1</text></g>
+            <g class="hot L-leadership L-retailer" data-id="h2" tabindex="0" role="button" aria-label="Complexity 2, the PHI wall"><circle class="pulse" cx="550" cy="702" r="13"/><circle class="dot" cx="550" cy="702" r="13"/><text x="550" y="706.5" text-anchor="middle">2</text></g>
+            <g class="hot L-leadership L-sponsor L-retailer" data-id="h3" tabindex="0" role="button" aria-label="Complexity 3, fourteen retailers one shot each"><circle class="pulse" cx="940" cy="682" r="13"/><circle class="dot" cx="940" cy="682" r="13"/><text x="940" y="686.5" text-anchor="middle">3</text></g>
+            <g class="hot L-retailer" data-id="h4" tabindex="0" role="button" aria-label="Complexity 4, two channels two integrations"><circle class="pulse" cx="780" cy="392" r="13"/><circle class="dot" cx="780" cy="392" r="13"/><text x="780" y="396.5" text-anchor="middle">4</text></g>
+            <g class="hot L-leadership L-retailer" data-id="h5" tabindex="0" role="button" aria-label="Complexity 5, in the checkout path"><circle class="pulse" cx="162" cy="682" r="13"/><circle class="dot" cx="162" cy="682" r="13"/><text x="162" y="686.5" text-anchor="middle">5</text></g>
+            <g class="hot L-sponsor L-retailer" data-id="h6" tabindex="0" role="button" aria-label="Complexity 6, the life of a purchase code"><circle class="pulse" cx="598" cy="503" r="13"/><circle class="dot" cx="598" cy="503" r="13"/><text x="598" y="507.5" text-anchor="middle">6</text></g>
+            <g class="hot L-sponsor L-retailer" data-id="h7" tabindex="0" role="button" aria-label="Complexity 7, four environments one certification window"><circle class="pulse" cx="400" cy="890" r="13"/><circle class="dot" cx="400" cy="890" r="13"/><text x="400" y="894.5" text-anchor="middle">7</text></g>
+            <g class="hot L-leadership L-sponsor" data-id="h8" tabindex="0" role="button" aria-label="Complexity 8, evidence the FDA can read"><circle class="pulse" cx="392" cy="98" r="13"/><circle class="dot" cx="392" cy="98" r="13"/><text x="392" y="102.5" text-anchor="middle">8</text></g>
+          </g>
+        </svg>
+      </figure>
+      </div>
+      <figcaption id="caption"><strong>The whole web.</strong> The triangle is the product; the ring around it is who builds, regulates and certifies each corner; the numbers mark where the program earns its difficulty. Click anything for detail.</figcaption>
+    </div>
+
+    <aside class="panel" id="panel" aria-live="polite">
+      <span class="tag neutral" id="p-tag">Start here</span>
+      <h3 id="p-title">One code, three corners</h3>
+      <div class="body" id="p-body">
+        <p>Everything on this page hangs off one of three corners. Click a corner, an edge, a partner or a number to see what moves there and why it is hard.</p>
+        <ul>
+          <li><strong>SelfCheck</strong> decides whether a person may buy. It is a regulated medical device.</li>
+          <li><strong>The ACNU platform</strong> turns that decision into a purchase code and answers retailers in real time.</li>
+          <li><strong>The retailer</strong> checks the code and sells the product. It never sees health data.</li>
+        </ul>
+      </div>
+      <div class="status" id="p-status"><b>Status, 25 Sep 2026:</b> mock retailer testing under way, retailer onboarding pack issued, FDA walkthrough scripted for early October.</div>
+      <div class="lens-note" id="lens-note"><b>Everyone.</b> Read it as a triangle first. Use the lens to see what each audience should take from it.</div>
+    </aside>
+  </div>
+
+  <section id="complexity">
+    <div class="sec-head">
+      <h2>Where the complexity lives</h2>
+      <p>Eight mechanisms, each pinned to the place on the triangle where it bites. Numbers match the diagram.</p>
+    </div>
+    <div class="cards" id="cards">
+      <article class="card" data-id="h1" tabindex="0">
+        <div class="num">1</div>
+        <div><h3>The device boundary</h3><div class="where self">SelfCheck corner</div></div>
+        <p class="mech">SelfCheck is Software as a Medical Device. The questionnaire logic runs on the consumer's phone, is built and validated by Klick Health under ISO 13485, and every outcome it produces is regulatory evidence. The platform around it is not a device, so the left edge of the triangle is also the line between two quality systems: outcomes cross it as signed tokens over mutual TLS, into a 17-field audit trail kept for seven years.</p>
+        <div class="foot"><span class="chip open">Open: audit log field specification still to be published</span><span>21 CFR Part 11 &middot; QMSR &middot; HIPAA</span></div>
+      </article>
+      <article class="card" data-id="h2" tabindex="0">
+        <div class="num">2</div>
+        <div><h3>The PHI wall</h3><div class="where acnu">Base edge, platform to retailer</div></div>
+        <p class="mech">A retailer only ever sees an anonymous purchase code and a yes or no. No survey answers, no reason for an outcome, nothing that can be joined to loyalty or membership data. The retailer is a transaction enabler, not a health-data processor, which is what keeps HIPAA obligations inside Opella's boundary. Error messages are tested for health-data bleed as deliberately as the happy path.</p>
+        <div class="foot"><span class="chip closed">Designed in</span><span>negative PII-bleed tests in scope for every phase</span></div>
+      </article>
+      <article class="card" data-id="h3" tabindex="0">
+        <div class="num">3</div>
+        <div><h3>Fourteen retailers, one shot each</h3><div class="where ret">Retailer corner</div></div>
+        <p class="mech">Retailer acceptance testing is a hub-and-spoke program: Proviniti is the hub, each retailer a spoke executing in its own sandbox. Three overlapping waves of up to five retailers, two cycles each, Walmart cleared before Sam's Club starts. Once a retailer finishes its window there is no mechanism to bring it back, so every product and journey has to be ready before the first invitation goes out.</p>
+        <div class="foot"><span class="chip closed">Certification model agreed with Opella Quality, 15 Sep</span><span>Wave 1: Walgreens, CVS, Kroger, Amazon, Costco</span></div>
+      </article>
+      <article class="card" data-id="h4" tabindex="0">
+        <div class="num">4</div>
+        <div><h3>Two channels, two integrations</h3><div class="where ret">Right edge and retailer corner</div></div>
+        <p class="mech">In store, the till scans a PDF417 barcode or QR, or a cashier types eight characters, then calls validate and sale complete. Online, the product page hands the shopper to SelfCheck with a signed Launch JWT, receives a signed Return JWT, and the retailer's server still validates the code before checkout. Same code, two different builds on the retailer side, and a void call so a cancelled basket releases the code.</p>
+        <div class="foot"><span class="chip closed">PDF417 agreed 17 Sep</span><span class="chip open">Open: code prefix and length</span><span>PDP hand-off spec v1.0 in partner review</span></div>
+      </article>
+      <article class="card" data-id="h5" tabindex="0">
+        <div class="num">5</div>
+        <div><h3>In the checkout path</h3><div class="where acnu">ACNU platform corner</div></div>
+        <p class="mech">Validation happens before a sale can complete, so if the platform is slow or unavailable the sale does not happen. The targets follow from that: 99.99% availability, P95 response under 500 ms, 1,300 requests a minute sustained, failover under 60 seconds, one hour recovery point and four hours recovery time. Retailers are told never to assume approval on a timeout, and every retailer runs as an isolated tenant on the gateway.</p>
+        <div class="foot"><span class="chip closed">Benchmarks set</span><span>performance and failover runs in UAT, the only production-like tier</span></div>
+      </article>
+      <article class="card" data-id="h6" tabindex="0">
+        <div class="num">6</div>
+        <div><h3>The life of a purchase code</h3><div class="where cons">Consumer, centre</div></div>
+        <p class="mech">Issued only on an Approved outcome. Single use, short lived, shown as a barcode with an eight-character fallback, addable to Apple Wallet. Consumed by sale complete, released by a void, and never issued to a Do Not Use account, which is blocked for life. Cumulative quantity rules across a basket add eighteen edge cases that every retailer has to pass.</p>
+        <div class="foot"><span class="chip open">Open: validity window, 14 days per Opella, 15 in Walgreens designs</span></div>
+      </article>
+      <article class="card" data-id="h7" tabindex="0">
+        <div class="num">7</div>
+        <div><h3>Four environments, one certification window</h3><div class="where neutral">Proviniti to platform, bottom left</div></div>
+        <p class="mech">Dev, STG, UAT and Production. Integration testing runs in STG; UAT is the only production-like tier, so performance runs, consumer journeys and retailer certification all compete for it. The proposal is a frozen, retailer-only UAT window of roughly eight weeks per cycle set. A pre-production tier is not in the decided set, and the consumer portal is reachable only from inside the network today, which limits how an outside retailer obtains a code to test with.</p>
+        <div class="foot"><span class="chip open">Open: fifth-environment trigger</span><span class="chip open">Open: external portal access for retailer testing</span></div>
+      </article>
+      <article class="card" data-id="h8" tabindex="0">
+        <div class="num">8</div>
+        <div><h3>Evidence the FDA can read</h3><div class="where neutral">Opella to FDA, top</div></div>
+        <p class="mech">The October session is a scripted walkthrough, not test evidence. The December recording is a working version without retail elements. The March evidence is integration proof for two named retailers against the Integration Specification. Behind all three, every test run needs a build under test, supporting evidence and an independent review in JIRA and Xray, and the results are frozen in a signed test report rather than a live dashboard.</p>
+        <div class="foot"><span class="chip closed">Evidence controls issued 15 Sep</span><span class="chip open">Open: JIRA and Xray configuration before evidence runs</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <div class="sec-head">
+      <h2>The road to shelf</h2>
+      <p>Dates after September 2026 are targets carried in the program documents and remain subject to Opella confirmation.</p>
+    </div>
+    <div class="timeline">
+      <div class="ms done"><div class="when">Dec 2024</div><div class="what">FDA finalizes the ACNU rule; in effect from May 2025.</div><div class="st"><span class="chip closed">Done</span></div></div>
+      <div class="ms now"><div class="when">Sep 2026</div><div class="what">Mock retailer exercise against DEV. Onboarding pack issued for Amazon, Walmart and Walgreens. Weekly Walgreens technical sessions; CVS, Walmart, Sam's Club and Costco in scheduling.</div><div class="st"><span class="chip you">Now</span></div></div>
+      <div class="ms next"><div class="when">Early Oct 2026</div><div class="what">FDA session: a scripted walkthrough of the consumer journey with a scenario tracker, rehearsed with the science team and Klick.</div><div class="st"><span class="chip">Next</span></div></div>
+      <div class="ms next"><div class="when">15 Dec 2026</div><div class="what">Recorded working version for the FDA, about ten minutes, no retail elements.</div><div class="st"><span class="chip">Next</span></div></div>
+      <div class="ms"><div class="when">Mar 2027</div><div class="what">Integration evidence for Retailer 1 and Retailer 2 against the Integration Specification: happy path and negative path.</div><div class="st"><span class="chip">Target</span></div></div>
+      <div class="ms"><div class="when">2027</div><div class="what">Integration testing in STG, then 14-retailer acceptance in three waves, then go-live readiness. Production go-live targeted for Q4 2027.</div><div class="st"><span class="chip">Target</span></div></div>
+    </div>
+  </section>
+
+  <section id="ownership">
+    <div class="sec-head">
+      <h2>Who owns which corner</h2>
+      <p>The same question asked three times: who builds it, who answers for it, and what it must never do.</p>
+    </div>
+    <div class="own">
+      <div class="col self">
+        <h3>SelfCheck</h3>
+        <dl>
+          <div><dt>Built by</dt><dd>Klick Health, under ISO 13485</dd></div>
+          <div><dt>Answers for it</dt><dd>Opella Regulatory; the FDA classifies it as Software as a Medical Device</dd></div>
+          <div><dt>Verified by</dt><dd>Klick runs verification and validation; Proviniti oversees the integration endpoints and the evidence</dd></div>
+          <div><dt>Produces</dt><dd>Approved, Rejected or Do Not Use. Advisory messages to see a doctor or pharmacist no longer block a code</dd></div>
+          <div><dt>Must never</dt><dd>issue a code to a Do Not Use account, or let survey answers leave the device boundary</dd></div>
+        </dl>
+      </div>
+      <div class="col acnu">
+        <h3>ACNU platform</h3>
+        <dl>
+          <div><dt>Built by</dt><dd>Capgemini on Azure, behind a Kong API gateway with customer identity through Auth0 and retailer credentials through Microsoft Entra ID</dd></div>
+          <div><dt>Answers for it</dt><dd>Opella, as product owner and operator; Salesforce is the CRM and BlueConic the data platform alongside it</dd></div>
+          <div><dt>Tested by</dt><dd>Capgemini executes, Proviniti governs: ten documented APIs in three groups, performance, security and failover</dd></div>
+          <div><dt>Produces</dt><dd>one purchase code per approval, a real-time answer to every validate and sale-complete call, and a seven-year audit trail</dd></div>
+          <div><dt>Must never</dt><dd>be the reason a sale fails at the till, or put health data in a response or an error message</dd></div>
+        </dl>
+      </div>
+      <div class="col ret">
+        <h3>Retailer</h3>
+        <dl>
+          <div><dt>Built by</dt><dd>each retailer's own POS and eCommerce teams, from the onboarding guide, the API specification and the PDP hand-off specification</dd></div>
+          <div><dt>Answers for it</dt><dd>the retailer, under a contract addendum now in legal review that sets integration, service levels, security and acceptance</dd></div>
+          <div><dt>Certified by</dt><dd>Proviniti as the hub, in the retailer's wave, once, in a frozen UAT environment with a named build under test</dd></div>
+          <div><dt>Produces</dt><dd>a validate call before the sale, a sale-complete call after it, a void when a basket is cancelled, and evidence of each</dd></div>
+          <div><dt>Must never</dt><dd>sell without a validated code, assume approval on a timeout, or list the product in a delivery-app catalog</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>Drawn from the Master Test Strategy v2.22, Retailer Integration Specification v4, the PDP Purchase Code Exchange specification v1.0, the Retail Operational Playbook v5, the Certification Environment Topology paper v0.14 and the program status of 25 September 2026. SelfCheck naming remains subject to regulatory approval.</div>
+    <div>Confidential. Opella and Proviniti, LLC. Prepared as a discussion illustration; open items are shown as open and nothing here is a decision until the named owner has taken it.</div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('root');
+  var panel = { tag: document.getElementById('p-tag'), title: document.getElementById('p-title'), body: document.getElementById('p-body'), status: document.getElementById('p-status') };
+  var caption = document.getElementById('caption');
+  var lensNote = document.getElementById('lens-note');
+
+  var captions = {
+    1: '<strong>The triangle.</strong> Three corners and one person in the middle. The consumer proves eligibility once, receives a single-use purchase code, and buys at a retailer. Health data never leaves the top corner.',
+    2: '<strong>The flows.</strong> What actually moves along each edge. Only the purchase code reaches the retailer; the retailer’s back channel confirms it and closes the sale; online, the shopper’s own browser carries the hand-off.',
+    3: '<strong>The web.</strong> Who builds, regulates and certifies each corner. Opella owns the product and the submission, Klick builds the device, Capgemini builds the platform, Proviniti runs test strategy and certification, and the FDA sits over the device and the file.',
+    4: '<strong>The whole web.</strong> The triangle is the product; the ring around it is who builds, regulates and certifies each corner; the numbers mark where the program earns its difficulty. Click anything for detail.'
+  };
+
+  var lensText = {
+    all: '<b>Everyone.</b> Read it as a triangle first. Use the lens to see what each audience should take from it.',
+    leadership: '<b>Leadership.</b> This platform sits in the checkout path of the largest retailers in the country and is the first commercial implementation of the ACNU rule. The two risks that matter most are availability at the base of the triangle and evidence at the top. Everything is designed to be reused for the next Rx-to-OTC switch.',
+    sponsor: '<b>Sponsor.</b> Four decisions sit with Opella this quarter: the purchase-code validity window, the fifth-environment trigger, external access to the consumer portal for retailer testing, and the controlled template and owner for the certification procedure. Each one gates something on the retailer edge.',
+    retailer: '<b>Retailers.</b> You build three server calls, token, validate and sale complete, plus an optional product-page hand-off for online, and a void for cancelled baskets. You never hold health data. Certification is a defined round of testing in a frozen environment, once, in your wave, with the evidence captured as text you can keep.'
+  };
+
+  var info = {
+    selfcheck: { tag: 'SelfCheck', cls: 'self', title: 'SelfCheck, the medical device',
+      body: '<p>The eligibility survey the consumer completes on their own phone, built by Klick Health as Software as a Medical Device. Formerly the Health Survey Assessment; the SelfCheck name is trademarked and still awaits regulatory approval.</p><ul><li>Outcomes: Approved, Rejected, Do Not Use. Advisory paths to ask a doctor or pharmacist now issue a code with a message rather than blocking.</li><li>Do Not Use is a lifetime block: that account can never receive a code.</li><li>Hosted at Klick, reached through the consumer portal, spoken to over signed tokens and mutual TLS.</li></ul>',
+      status: '<b>Status:</b> verification and validation owned by Klick under ISO 13485; the 17-field audit log specification is still to be published.' },
+    acnu: { tag: 'ACNU platform', cls: 'acnu', title: 'ACNU platform',
+      body: '<p>Opella’s transaction authorization service, built by Capgemini on Azure. It registers consumers, launches SelfCheck, issues the purchase code on an Approved outcome, and answers retailers in real time at the point of sale and in the cart.</p><ul><li>Ten documented APIs in three groups: identity, consumer journey, retailer transaction.</li><li>Kong API gateway with one isolated tenant, credential pair and rate limit per retailer.</li><li>Targets: 99.99% availability, P95 under 500 ms, 1,300 requests a minute, failover under 60 seconds.</li><li>Designed to host future ACNU products and to be white-labelled.</li></ul>',
+      status: '<b>Status:</b> mock retailer exercise running against DEV; retailer APIs reachable in every test environment, credentials in one to two days.' },
+    retailer: { tag: 'Retailer', cls: 'ret', title: 'Retailer',
+      body: '<p>Fourteen pharmacy and eCommerce partners, each integrating its own point of sale or cart. The retailer validates a code before the sale, reports the sale after it, and voids if the basket is cancelled. It sees an anonymous code and a yes or no, nothing else.</p><ul><li>Wave 1: Walgreens, CVS, Kroger, Amazon, Costco. Wave 2: Walmart, Target, Albertsons, H-E-B, Meijer. Wave 3: Sam’s Club, Publix, ShopRite, Wegmans.</li><li>Onboarding pack: onboarding guide, API specification, integration specification, PDP hand-off specification.</li><li>Certification once, in the retailer’s wave, with evidence captured as request, response, timestamp, environment and client id.</li></ul>',
+      status: '<b>Status:</b> weekly technical sessions with Walgreens; Walmart and Sam’s Club share one integration team; CVS committed to implementing this year; Costco scheduling with Toshiba.' },
+    consumer: { tag: 'Consumer', cls: 'cons', title: 'The consumer and the purchase code',
+      body: '<p>The person the triangle exists for. They register on a mobile-first portal, verify a phone number, take SelfCheck, and if approved receive one purchase code shown as a barcode with an eight-character fallback, addable to Apple Wallet, with its expiry on screen.</p><ul><li>In store: show the code at a staffed or self checkout.</li><li>Online: tap Self-Check on the product page, complete it, return to the cart with the code applied.</li><li>Reminders and confirmations by SMS; health and safety alerts are never optional.</li></ul>',
+      status: '<b>Open:</b> validity window (14 days per Opella, 15 in Walgreens designs), code prefix and length; Google Wallet support unconfirmed.' },
+    'e-left': { tag: 'Left edge', cls: 'self', title: 'SelfCheck to platform: the outcome',
+      body: '<p>The platform launches the survey for an authenticated consumer; SelfCheck returns the outcome. The two systems trust each other through signed JSON Web Tokens on the front channel and mutual TLS on the back channel.</p><ul><li>What crosses: outcome, expiry, next-survey date, audit fields.</li><li>What never crosses: the survey answers themselves.</li><li>Every crossing is evidence for the medical-device file.</li></ul>',
+      status: '<b>Status:</b> integration validation rules being aligned between Klick and Capgemini; final business rules follow the FDA and science-team discussions.' },
+    'e-right': { tag: 'Right edge', cls: 'ret', title: 'Product page to SelfCheck: the online hand-off',
+      body: '<p>Online, the retailer never calls SelfCheck itself. The shopper’s browser is redirected from the product page with a signed Launch JWT and the retailer’s client id, logs in or registers, completes SelfCheck if needed, and is sent back to a pre-registered return address with a signed Return JWT carrying approved, denied, abandoned or error.</p><ul><li>The retailer validates the Return JWT against the platform’s published keys.</li><li>State and nonce values protect against replay and session confusion.</li><li>The retailer’s server still validates the code over the back channel before checkout.</li></ul>',
+      status: '<b>Status:</b> PDP Purchase Code Exchange specification v1.0 in partner review; void API added after the September working sessions.' },
+    'e-base': { tag: 'Base edge', cls: 'acnu', title: 'Platform to retailer: code out, calls back',
+      body: '<p>The only edge a retailer builds against. Three server-to-server calls with an OAuth2 client-credentials token, plus a void.</p><ul><li><span class="mono">POST /oauth2/v2.0/token</span> for a short-lived access token.</li><li><span class="mono">POST /e-commerce/v1/purchase-codes/{code}</span> to validate the code with the product’s UPC before the sale.</li><li><span class="mono">PATCH /e-commerce/v1/purchase-codes/{code}</span> to record the completed sale and consume the code.</li><li>Error, timeout or no response means no sale; approval is never assumed.</li></ul>',
+      status: '<b>Status:</b> 57 retailer integration test cases in 11 groups; the first pass against DEV is producing the worked example of certification evidence.' },
+    opella: { tag: 'Owner', cls: 'neutral', title: 'Opella',
+      body: '<p>Product owner, sponsor and the party that files with the FDA. Opella owns the product, the platform, the regulatory submission, the retailer contracts and the go-live decision.</p><ul><li>Sponsor: Paul Houseworth. Program management, Quality, Cybersecurity, Regulatory and Legal each hold a gate.</li><li>Enterprise choices: Salesforce for CRM and customer service, BlueConic as the customer data platform.</li><li>Decides the environments, the certification procedure and the validity window.</li></ul>',
+      status: '<b>Now:</b> contract addendum for retailers in legal review; certification procedure moving to a controlled Opella template.' },
+    fda: { tag: 'Regulator', cls: 'neutral', title: 'FDA',
+      body: '<p>Author of the ACNU rule and the regulator of the SelfCheck device. The rule lets a prescription medicine be sold without a prescription when an additional condition, here the self-selection survey, is met.</p><ul><li>Obligations with testing implications: 21 CFR Part 11 electronic records, QMSR design controls, HIPAA and HITECH, seven-year audit retention.</li><li>Sees the program three times before launch: an October walkthrough, a December recording, March integration evidence.</li></ul>',
+      status: '<b>Next:</b> early-October scripted walkthrough of the consumer journey.' },
+    klick: { tag: 'Partner', cls: 'self', title: 'Klick Health',
+      body: '<p>Builds and validates SelfCheck as a medical device under ISO 13485, hosts it, and designs the consumer screens the portal renders.</p><ul><li>Owns verification and validation of the device; Proviniti oversees the endpoints and the evidence.</li><li>Joins the FDA rehearsal with the science team.</li></ul>',
+      status: '<b>Status:</b> weekly sync with Capgemini on the platform integration.' },
+    capgemini: { tag: 'Partner', cls: 'acnu', title: 'Capgemini',
+      body: '<p>Builds and operates the ACNU platform: the APIs, the gateway configuration, the environments, the retailer sandboxes and the test automation that Proviniti governs.</p><ul><li>Publishes the API contracts, the audit log fields and the batch job inventory the test strategy depends on.</li><li>Provisions each retailer’s credentials and mock product codes ahead of its wave.</li></ul>',
+      status: '<b>Status:</b> supporting the mock retailer exercise; two certification-pack items awaiting acknowledgment.' },
+    portal: { tag: 'Consumer portal', cls: 'cons', title: 'Consumer portal',
+      body: '<p>The mobile-first web application where a consumer registers, verifies a phone number by one-time passcode, accepts terms, takes SelfCheck and sees the purchase code. Online retailers hand off to it from the product page.</p><ul><li>Screens designed by Klick: ten for onboarding and purchase, three for SelfCheck.</li><li>Apple Wallet in scope; Android wallet unconfirmed.</li></ul>',
+      status: '<b>Open:</b> reachable only from inside the network today; opening it for outside retailer testing is in design. The passcode reaches European numbers only in test; a US-capable path is being confirmed.' },
+    stack: { tag: 'Platform stack', cls: 'acnu', title: 'Azure, Kong, identity',
+      body: '<p>Azure hosting in a US landing zone, a Kong API gateway in front of every retailer call, Auth0 for consumer identity and Microsoft Entra ID for retailer client credentials, New Relic and Azure Monitor watching it.</p><ul><li>Each retailer is a separate gateway consumer with its own rate limit.</li><li>Monitoring raises an alert when a retailer stops sending validate or sale-complete calls.</li></ul>',
+      status: '<b>Status:</b> four environments decided on 31 August: Dev, STG, UAT, Production.' },
+    pos: { tag: 'Channel', cls: 'ret', title: 'Point of sale in store',
+      body: '<p>Staffed and self checkout. The consumer completes SelfCheck on their phone before reaching the till, then presents the code. The till scans a PDF417 barcode or QR, or the cashier types eight characters, and the POS calls validate and then sale complete.</p><ul><li>Multiple pack sizes and cumulative quantity rules per basket.</li><li>Offline behaviour, queued transactions and reconciliation are tested per the specification.</li></ul>',
+      status: '<b>Status:</b> thirteen of the fourteen retailers integrate at POS; Walgreens also building the web journey.' },
+    ecom: { tag: 'Channel', cls: 'ret', title: 'eCommerce',
+      body: '<p>The shopper taps Self-Check on the product page, is handed to the consumer portal, and returns to the cart with the code applied. Amazon is the lead eCommerce integration; Walgreens is designing its web journey alongside POS.</p><ul><li>Age and ID checks at checkout and pickup are the retailer’s to define.</li><li>ACNU products stay out of third-party delivery-app catalogs.</li></ul>',
+      status: '<b>Status:</b> Walgreens happy-path web comps in review; unhappy paths next.' },
+    waves: { tag: 'Certification', cls: 'ret', title: 'Fourteen retailers in three waves',
+      body: '<p>Acceptance testing is organised as a hub-and-spoke program with Proviniti as the hub. Each wave runs two cycles; the waves overlap so the whole program is roughly eight weeks per cycle set.</p><ul><li>Wave 1, weeks 1 to 4: Walgreens, CVS, Kroger, Amazon, Costco. CVS runs the smoke test first.</li><li>Wave 2, weeks 3 to 6: Walmart, Target, Albertsons, H-E-B, Meijer.</li><li>Wave 3, weeks 5 to 8: Sam’s Club, Publix, ShopRite, Wegmans. Sam’s Club cannot start until Walmart is clear.</li><li>Each retailer gets one window. There is no second engagement.</li></ul>',
+      status: '<b>Status:</b> the FDA evidence in March names two retailers generically as Retailer 1 and Retailer 2; before go-live, fourteen reports.' },
+    proviniti: { tag: 'Partner', cls: 'neutral', title: 'Proviniti',
+      body: '<p>Requirements, architecture guidance and the test and certification program. Proviniti wrote the product requirements, authored the master test strategy and its four workstream plans, runs the hub of the retailer program, and produces the onboarding and certification material retailers build from.</p><ul><li>Governs Capgemini’s test execution; owns defect triage and the evidence standard.</li><li>Runs the mock retailer exercise as the first worked example of certification evidence.</li></ul>',
+      status: '<b>Now:</b> drafting the retailer contract addendum schedules with Opella Legal.' },
+    h1: { tag: 'Complexity 1', cls: 'hot', title: 'The device boundary', body: '<p>Two quality systems meet on the left edge. Everything crossing it is evidence for the medical-device file, and the platform must never carry the survey answers.</p>', status: '<b>Open:</b> audit log field specification.' },
+    h2: { tag: 'Complexity 2', cls: 'hot', title: 'The PHI wall', body: '<p>The retailer sees an anonymous code and a yes or no. That single design choice keeps HIPAA inside Opella’s boundary and keeps retailers out of health data.</p>', status: '<b>Designed in;</b> tested negatively in every phase.' },
+    h3: { tag: 'Complexity 3', cls: 'hot', title: 'Fourteen retailers, one shot each', body: '<p>Three overlapping waves, two cycles, Walmart before Sam’s Club, and no way to re-engage a retailer once its window closes.</p>', status: '<b>Closed:</b> certification model agreed with Quality on 15 September.' },
+    h4: { tag: 'Complexity 4', cls: 'hot', title: 'Two channels, two integrations', body: '<p>A barcode at the till and a signed redirect on the web. Same code, two builds on the retailer side.</p>', status: '<b>Open:</b> code prefix and length.' },
+    h5: { tag: 'Complexity 5', cls: 'hot', title: 'In the checkout path', body: '<p>If the platform does not answer, the sale does not happen. Availability and latency targets follow directly from that.</p>', status: '<b>Set:</b> six benchmarks, run in UAT.' },
+    h6: { tag: 'Complexity 6', cls: 'hot', title: 'The life of a purchase code', body: '<p>Issued once, used once, expires, released by a void, never issued to a Do Not Use account.</p>', status: '<b>Open:</b> validity window, 14 or 15 days.' },
+    h7: { tag: 'Complexity 7', cls: 'hot', title: 'Four environments, one window', body: '<p>UAT is the only production-like tier and has to serve performance runs, consumer journeys and retailer certification. The proposal freezes it for retailers.</p>', status: '<b>Open:</b> fifth-environment trigger; external access to the consumer portal.' },
+    h8: { tag: 'Complexity 8', cls: 'hot', title: 'Evidence the FDA can read', body: '<p>Walkthrough in October, recording in December, integration evidence in March, and behind them a build under test and an independent review on every run.</p>', status: '<b>Open:</b> JIRA and Xray configuration.' }
+  };
+
+  function setActive(id) {
+    document.querySelectorAll('.node.active, .edge.active, .hot.active, .card.active').forEach(function (el) { el.classList.remove('active'); });
+    document.querySelectorAll('[data-id="' + id + '"]').forEach(function (el) { el.classList.add('active'); });
+  }
+  function show(id) {
+    var d = info[id]; if (!d) return;
+    panel.tag.className = 'tag ' + d.cls; panel.tag.textContent = d.tag;
+    panel.title.textContent = d.title; panel.body.innerHTML = d.body; panel.status.innerHTML = d.status;
+    setActive(id);
+  }
+  function bind(sel) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      el.addEventListener('click', function () { show(el.getAttribute('data-id')); });
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(el.getAttribute('data-id')); } });
+    });
+  }
+  bind('.node'); bind('.edge'); bind('.hot');
+  document.querySelectorAll('.card').forEach(function (card) {
+    var go = function () {
+      var id = card.getAttribute('data-id');
+      show(id);
+      if (root.getAttribute('data-step') !== '4') setStep(4);
+      var target = document.querySelector('.hot[data-id="' + id + '"]');
+      if (target && typeof target.scrollIntoView === 'function') target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    };
+    card.addEventListener('click', go);
+    card.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+
+  var stepBtns = document.querySelectorAll('#steps button');
+  function setStep(n) {
+    root.setAttribute('data-step', String(n));
+    stepBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-step') === String(n))); });
+    caption.innerHTML = captions[n];
+    try { localStorage.setItem('acnu-triangle-step', String(n)); } catch (e) {}
+  }
+  stepBtns.forEach(function (b) { b.addEventListener('click', function () { stopPlay(); setStep(parseInt(b.getAttribute('data-step'), 10)); }); });
+
+  var playTimer = null, playBtn = document.getElementById('play');
+  function stopPlay() { if (playTimer) { clearInterval(playTimer); playTimer = null; playBtn.textContent = 'Play'; } }
+  playBtn.addEventListener('click', function () {
+    if (playTimer) { stopPlay(); return; }
+    var n = 1; setStep(n); playBtn.textContent = 'Stop';
+    playTimer = setInterval(function () { n += 1; if (n > 4) { stopPlay(); return; } setStep(n); }, 2600);
+  });
+
+  var lensBtns = document.querySelectorAll('#lens button');
+  var lensCards = { all: [], leadership: ['h5', 'h8', 'h3', 'h1', 'h2'], sponsor: ['h8', 'h7', 'h6', 'h3', 'h1', 'h4'], retailer: ['h4', 'h2', 'h6', 'h3', 'h5', 'h7'] };
+  function setLens(l) {
+    root.setAttribute('data-lens', l);
+    lensBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lens') === l)); });
+    lensNote.innerHTML = lensText[l];
+    document.querySelectorAll('.card').forEach(function (card) {
+      var id = card.getAttribute('data-id');
+      var foot = card.querySelector('.foot');
+      var old = foot.querySelector('.chip.you'); if (old) old.remove();
+      if (lensCards[l].indexOf(id) >= 0) { var c = document.createElement('span'); c.className = 'chip you'; c.textContent = 'For this audience'; foot.insertBefore(c, foot.firstChild); }
+    });
+    try { localStorage.setItem('acnu-triangle-lens', l); } catch (e) {}
+  }
+  lensBtns.forEach(function (b) { b.addEventListener('click', function () { setLens(b.getAttribute('data-lens')); }); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.target && /input|textarea/i.test(e.target.tagName)) return;
+    var cur = parseInt(root.getAttribute('data-step'), 10);
+    if (e.key === 'ArrowRight' && cur < 4) { stopPlay(); setStep(cur + 1); }
+    if (e.key === 'ArrowLeft' && cur > 1) { stopPlay(); setStep(cur - 1); }
+  });
+
+  var savedLens = null;
+  try { savedLens = localStorage.getItem('acnu-triangle-lens'); } catch (e) {}
+  if (savedLens && lensText[savedLens]) setLens(savedLens);
+})();
+</script>

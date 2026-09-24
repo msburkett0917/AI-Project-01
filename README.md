@@ -15,8 +15,21 @@ retail partners. A lens control re-weights the page for each audience, and a
 four-step build-up (triangle, flows, web, complexity) supports presenting it
 live.
 
-Open the file in any browser. No build step, no external code; fonts load from
-Google Fonts and the page works without them.
+Two copies of the same page:
+
+- `diagrams/acnu-triangle.html` is the source, written as an artifact page
+  fragment (title, style, markup, script; the hosting wrapper supplies the
+  document skeleton).
+- `diagrams/acnu-triangle.standalone.html` is the same page wrapped as a full
+  HTML document, generated from the source, for opening directly in a browser
+  or attaching to an email.
+
+No build step, no external code; fonts load from Google Fonts and the page
+works without them.
+
+The page was reviewed before publication from three angles: an Opella
+leadership and sponsor reading, a retailer POS and eCommerce integration
+reading, and a QA and regulatory accuracy audit against the source documents.
 
 Sources: Master Test Strategy v2.22, Retailer Integration Specification v4,
 PDP Purchase Code Exchange specification v1.0, Retail Operational Playbook v5,
